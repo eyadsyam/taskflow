@@ -15,6 +15,10 @@ declare module "react" {
 
 type FileWithPath = File & { webkitRelativePath?: string };
 
+/** Per-file upload limit, as documented in the README. */
+export const MAX_ATTACHMENT_MB = 10;
+const MAX_ATTACHMENT_BYTES = MAX_ATTACHMENT_MB * 1024 * 1024;
+
 export type AttachmentsFieldProps = {
   /** Current items */
   value: AttachmentItem[];
@@ -94,7 +98,15 @@ export function AttachmentsField({
 
   function onFiles(fileList: FileList | null) {
     if (!fileList?.length) return;
-    uploadFiles(Array.from(fileList) as FileWithPath[]);
+    const all = Array.from(fileList) as FileWithPath[];
+    // Check size before uploading, so a too-large file fails at once with a
+    // clear message instead of after a long upload with a storage error.
+    const tooLarge = all.filter((f) => f.size > MAX_ATTACHMENT_BYTES);
+    if (tooLarge.length > 0) {
+      const names = tooLarge.map((f) => f.name).join("، ");
+      toast.error(`الملفات دي أكبر من ${MAX_ATTACHMENT_MB} ميجا ومش هتترفع: ${names}`);
+    }
+    uploadFiles(all.filter((f) => f.size <= MAX_ATTACHMENT_BYTES));
   }
 
   function removeFile(path: string) {

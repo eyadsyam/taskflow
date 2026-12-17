@@ -26,7 +26,7 @@ Production-ready internal team task management platform. Bridges a **Client Rela
 - **Arabic RTL UI**: Fully right-to-left, Arabic labels, Cairo font
 - **Dark / Light mode**: Theme toggle persisted via `next-themes`
 - **Keyboard shortcuts**: `N` to create task
-- **File attachments**: Upload to Supabase Storage (max 5 files, 10MB each)
+- **File attachments**: Upload files or whole folders to Supabase Storage (10MB per file, checked before upload)
 - **Dashboard**: KPI cards, status donut chart, 30-day timeline chart
 - **Mobile responsive**: All pages work on phones
 
