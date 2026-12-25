@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Loader2, Upload, X, Folder, FolderOpen, File as FileIcon } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import type { AttachmentItem } from "@/lib/database.types";
-import { cn } from "@/lib/utils";
+import { cn, formatFileSize } from "@/lib/utils";
 
 declare module "react" {
   interface InputHTMLAttributes<T> {
@@ -303,7 +303,7 @@ function FileTreeView({
       </a>
       {node.item?.size != null && (
         <span className="text-[10px] text-muted-foreground tabular">
-          {formatBytes(node.item.size)}
+          {formatFileSize(node.item.size)}
         </span>
       )}
       <button
@@ -322,12 +322,6 @@ function countFiles(n: TreeNode): number {
   return n.children.reduce((acc, c) => acc + countFiles(c), 0);
 }
 
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  if (bytes < 1024 * 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
-  return `${(bytes / 1024 / 1024 / 1024).toFixed(2)} GB`;
-}
 
 // Converts legacy `attachments: string[]` of URLs into AttachmentItems.
 export function normalizeLegacyAttachments(urls: string[]): AttachmentItem[] {
